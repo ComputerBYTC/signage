@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TV Display</title>
+
+<style>
+
+body{
+    margin:0;
+    background:black;
+    overflow:hidden;
+}
+
+#viewer{
+    width:100vw;
+    height:100vh;
+}
+
+img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+}
+
+.loading{
+
+    color:white;
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:40px;
+
+    font-family:sans-serif;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="viewer">
+
+<div class="loading">
+Loading...
+</div>
+
+</div>
+
+<script>
+
+const API_URL = "https://script.google.com/macros/s/AKfycbz0IaO5cRBc2xV9XdIEXXSZh2x-Qo1YWJjPt3iHFHTMGuxZYPjuTSPxZSDk_R9ctgFeNg/exec";
+
+async function loadMedia(){
+
+    try{
+
+        const res = await fetch(API_URL);
+
+        const data = await res.json();
+
+        if(!data.url){
+
+            document.getElementById("viewer").innerHTML =
+            `<div class="loading">No Media</div>`;
+
+            return;
+        }
+
+        document.getElementById("viewer").innerHTML = `
+            <img src="${data.url}&t=${Date.now()}">
+        `;
+
+    }catch{
+
+        document.getElementById("viewer").innerHTML =
+        `<div class="loading">Offline</div>`;
+    }
+}
+
+loadMedia();
+
+setInterval(loadMedia,5000);
+
+</script>
+
+</body>
+</html>
